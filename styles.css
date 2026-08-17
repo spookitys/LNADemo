@@ -1,0 +1,655 @@
+:root {
+  --ink: #161616;
+  --muted: #8a8a8a;
+  --line: #ececee;
+  --bg: #f4f4f6;
+  --paper: #ffffff;
+  --header: #f7f7f8;
+  --gold: #c9a84c;
+  --gold-deep: #a8862e;
+  --gold-soft: #f4ead0;
+  --danger: #c45c5c;
+  --danger-soft: #f8ecec;
+  --shadow: 0 18px 40px rgba(16, 16, 18, 0.08);
+  --ease: ease;
+  --expand: 0.5s ease;
+  --radius: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #ffffff 0%, var(--bg) 55%);
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+.kiosk {
+  width: min(100vw - 28px, calc((100dvh - 28px) * 3 / 4));
+  aspect-ratio: 3 / 4;
+  max-height: calc(100dvh - 28px);
+  background: var(--bg);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.14),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.header {
+  position: relative;
+  background: var(--header);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.44rem 2rem 1.31rem;
+  flex-shrink: 0;
+}
+
+.header__edit {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+}
+
+.header__edit:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.header__edit[aria-pressed="true"] {
+  background: rgba(201, 168, 76, 0.18);
+  box-shadow: 0 0 0 2px var(--gold-soft);
+}
+
+.header__edit-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  opacity: 0.1;
+  transition: opacity 0.25s ease;
+}
+
+.header__edit:hover .header__edit-icon,
+.header__edit:focus-visible .header__edit-icon,
+.header__edit[aria-pressed="true"] .header__edit-icon {
+  opacity: 1;
+}
+
+.header__logo {
+  width: min(92.5%, 538px);
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.944fr 1.056fr;
+  gap: 1.15rem;
+  padding: 1.15rem 1.2rem 1.3rem;
+}
+
+.queue,
+.action {
+  min-height: 0;
+  min-width: 0;
+}
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 1.15rem 1rem 0.9rem;
+  box-shadow: var(--shadow);
+}
+
+.queue__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.35rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.queue__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.queue.is-editing .queue__eyebrow {
+  color: var(--danger);
+}
+
+.queue.is-editing .queue__eyebrow::after {
+  content: " · tap to remove";
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.queue__title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.05rem;
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 0.2rem;
+}
+
+.queue__count {
+  text-align: right;
+  line-height: 1;
+}
+
+.queue__count span:first-child {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.queue__count-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.queue__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.9rem 0.25rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  scrollbar-width: thin;
+  scrollbar-color: #d5d5d8 transparent;
+}
+
+.queue__empty {
+  color: var(--muted);
+  font-weight: 300;
+  text-align: center;
+  padding: 2.4rem 1rem;
+}
+
+.card {
+  background: #fafafa;
+  border: 1px solid #efeff1;
+  border-radius: 16px;
+  padding: 0.95rem 1.05rem 0.85rem;
+  min-height: 5.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: cardIn 0.55s var(--ease) both;
+  transform-origin: top center;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+}
+
+.card.is-new {
+  animation: cardPop 0.65s var(--ease) both;
+  border-color: var(--gold-soft);
+  background: linear-gradient(180deg, #fffdf7 0%, #fafafa 70%);
+}
+
+.queue.is-editing .card {
+  cursor: pointer;
+  background: #f4c9c9;
+  border-color: #e08a8a;
+}
+
+.queue.is-editing .card:hover {
+  background: #eeb8b8;
+  border-color: #d46f6f;
+}
+
+.card.is-pending {
+  border-color: #ead0d0;
+  background: var(--danger-soft);
+}
+
+.card.is-removing {
+  animation: cardOut 0.35s ease forwards;
+}
+
+.card__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card__name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.card__place {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-deep);
+  white-space: nowrap;
+}
+
+.card__meta {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.card__hint {
+  margin-top: 0.35rem;
+  color: var(--danger);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.action {
+  position: relative;
+}
+
+.signin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0.15rem;
+  box-shadow: var(--shadow);
+  transition:
+    top var(--expand),
+    left var(--expand),
+    width var(--expand),
+    height var(--expand),
+    transform var(--expand),
+    border-radius var(--expand),
+    padding var(--expand);
+}
+
+.signin.is-animating {
+  transform: none;
+}
+
+.signin[data-open="true"] {
+  border-radius: var(--radius);
+  padding: 1.2rem 1.15rem 1.15rem;
+}
+
+.signin__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  padding: 0.78rem 1.2rem;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: padding var(--expand), color 0.3s ease;
+}
+
+.signin[data-open="true"] .signin__trigger {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 2.2rem 0 0;
+  pointer-events: none;
+}
+
+.signin__trigger-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  transition: font-size var(--expand);
+}
+
+.signin[data-open="true"] .signin__trigger-label {
+  font-size: 1.7rem;
+  text-align: left;
+}
+
+.signin__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.85rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease), background 0.2s ease;
+}
+
+.signin__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.signin[data-open="true"] .signin__close {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.signin__close:hover {
+  background: #f3f3f5;
+  color: var(--ink);
+}
+
+.signin__form {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows var(--expand),
+    opacity var(--expand),
+    margin-top var(--expand);
+}
+
+.signin[data-open="true"] .signin__form {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  margin-top: 1.15rem;
+}
+
+.signin__form-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.field span {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 3.05rem;
+  border: 1px solid #e6e6ea;
+  background: #fbfbfc;
+  border-radius: 12px;
+  padding: 0 0.9rem;
+  outline: none;
+  font-size: 1rem;
+  user-select: text;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  appearance: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.15);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #888;
+  border-bottom: 1.5px solid #888;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.signin__submit {
+  margin-top: 0.35rem;
+  height: 3.25rem;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: transform 0.25s var(--ease), background 0.2s ease, opacity 0.2s ease;
+}
+
+.signin__submit:hover {
+  background: #eee0b8;
+}
+
+.signin__submit:active {
+  transform: scale(0.985);
+}
+
+.signin__submit:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.signin__success {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: opacity 0.35s ease, transform 0.4s var(--ease);
+}
+
+.signin[data-success="true"] .signin__success {
+  opacity: 1;
+  transform: none;
+}
+
+.signin__success p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.signin__check {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+}
+
+.signin__check svg {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardOut {
+  to {
+    opacity: 0;
+    transform: translateX(-12px) scale(0.98);
+    height: 0;
+    min-height: 0;
+    padding: 0 1.05rem;
+    margin: 0;
+    border-width: 0;
+  }
+}
+
+@media (display-mode: standalone), (max-width: 900px) and (orientation: portrait) {
+  body {
+    background: var(--bg);
+  }
+
+  .kiosk {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-height: 900px) {
+  .header {
+    padding: 1.06rem 1.63rem 0.94rem;
+  }
+
+  .header__logo {
+    width: min(85%, 450px);
+  }
+
+  .header__edit {
+    top: 0.7rem;
+    left: 0.7rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .queue__title {
+    font-size: 1.7rem;
+  }
+
+  .signin__trigger-label {
+    font-size: 1.05rem;
+  }
+
+  .signin[data-open="true"] .signin__trigger-label {
+    font-size: 1.45rem;
+  }
+
+  .field input,
+  .field select,
+  .signin__submit {
+    height: 2.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

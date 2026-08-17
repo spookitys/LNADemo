@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f4f6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Luxury Nails" />
+    <meta
+      name="description"
+      content="Luxury Nails & Spa appointment kiosk"
+    />
+    <title>Luxury Nails & Spa</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="kiosk" id="kiosk">
+      <header class="header">
+        <button
+          type="button"
+          class="header__edit"
+          id="editBtn"
+          aria-label="Edit queue"
+          aria-pressed="false"
+        >
+          <img src="./edit.png" alt="" class="header__edit-icon" />
+        </button>
+        <img
+          src="./logo.png"
+          alt="Luxury Nails & Spa"
+          class="header__logo"
+        />
+      </header>
+
+      <main class="stage">
+        <section class="queue" aria-labelledby="queue-title">
+          <div class="queue__head">
+            <div>
+              <p class="queue__eyebrow">Today’s queue</p>
+              <h1 id="queue-title" class="queue__title">Now waiting</h1>
+            </div>
+            <div class="queue__count" id="queueCount" aria-live="polite">
+              <span id="queueCountNum">0</span>
+              <span class="queue__count-label">guests</span>
+            </div>
+          </div>
+
+          <div class="queue__list" id="queueList" role="list"></div>
+
+          <p class="queue__empty" id="queueEmpty" hidden>
+            No guests waiting yet.
+          </p>
+        </section>
+
+        <aside class="action" id="action">
+          <div class="signin" id="signin" data-open="false">
+            <button
+              type="button"
+              class="signin__trigger"
+              id="signinTrigger"
+              aria-expanded="false"
+              aria-controls="signinForm"
+            >
+              <span class="signin__trigger-label">Sign in for Service</span>
+            </button>
+
+            <button
+              type="button"
+              class="signin__close"
+              id="signinClose"
+              aria-label="Close sign in form"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+
+            <form class="signin__form" id="signinForm" autocomplete="off">
+              <div class="signin__form-inner">
+                <label class="field">
+                  <span>First name</span>
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    inputmode="text"
+                    autocapitalize="words"
+                    autocomplete="off"
+                    maxlength="32"
+                    required
+                    placeholder="Enter first name"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Last name</span>
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    inputmode="text"
+                    autocapitalize="words"
+                    autocomplete="off"
+                    maxlength="32"
+                    required
+                    placeholder="Enter last name"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Type of appointment</span>
+                  <div class="select-wrap">
+                    <select id="service" name="service" required>
+                      <option value="" disabled selected>Select a service</option>
+                      <option value="manicure">Manicure</option>
+                      <option value="manicure-gel">Manicure w/ Gel</option>
+                      <option value="pedicure">Pedicure</option>
+                      <option value="deluxe-pedicure">Deluxe Pedicure</option>
+                      <option value="acrylic-full-set">Acrylic Full Set</option>
+                      <option value="acrylic-fill">Acrylic Fill</option>
+                    </select>
+                  </div>
+                </label>
+
+                <button type="submit" class="signin__submit" id="scheduleBtn">
+                  Schedule for Now
+                </button>
+              </div>
+            </form>
+
+            <div class="signin__success" id="signinSuccess" aria-live="polite">
+              <div class="signin__check">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 12.5 10 17.5 19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <p>You’re on the list</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
